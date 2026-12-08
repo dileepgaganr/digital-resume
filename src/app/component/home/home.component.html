@@ -1,29 +1,75 @@
-<section id="section-banner" aria-label="Introduction">
-  <div class="hero-bg">
-    <div class="hero-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
+<section id="section-banner" class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="status-pill hero-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        Open to Staff, Principal &amp; AI-leadership roles · remote or hybrid
+      </div>
+
+      <p class="hero-hello font-mono">Hi, I’m</p>
+      <h1 id="hero-title">
+        Dileep Gagan <span class="squiggle">Rajanna</span>
+      </h1>
+
+      <p class="hero-role font-mono" aria-live="off">
+        <span class="role-prompt" aria-hidden="true">~/dileep $</span>
+        <span [appTypewriter]="typewriterStrings" class="role-text"></span>
+      </p>
+
+      <p class="hero-tagline">
+        Microsoft-certified <strong>Azure Solutions Architect</strong> with <span class="hl">{{ yoe }} years</span> turning messy
+        business problems into cloud platforms, full-stack products and — lately — <strong>AI agents that do real work</strong>.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" (click)="go('contact', $event)">
+          Let’s talk <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="btn" (click)="ui.printResume()">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Résumé PDF
+        </button>
+        <a [href]="ui.links.linkedin" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn profile (opens in new tab)">
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a [href]="ui.links.github" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile (opens in new tab)">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <ul class="hero-facts" aria-label="Quick facts">
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Irving, Texas</li>
+        <li><i class="fa-brands fa-microsoft" aria-hidden="true"></i> Azure Architect Expert</li>
+        <li><i class="fa-solid fa-robot" aria-hidden="true"></i> Google Cloud AI Agents</li>
+      </ul>
+    </div>
+
+    <div class="hero-avatar">
+      <div class="bubble card" role="status" aria-live="polite">{{ bubble }}</div>
+
+      <button type="button" class="avatar-btn" (click)="onAvatarClick()" aria-label="Talk to Dileep's avatar">
+        <app-avatar [size]="380" [waving]="waving" [talking]="talking" label=""></app-avatar>
+      </button>
+
+      <span class="sticker s1" aria-hidden="true">{{ yoe }} yrs</span>
+      <span class="sticker s2" aria-hidden="true"><i class="fa-solid fa-cloud"></i> Azure · AWS · GCP</span>
+      <span class="sticker s3" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i> agentic AI</span>
+
+      <p class="note hero-note" aria-hidden="true">
+        <svg viewBox="0 0 60 40" width="52" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M56 6 C40 4 18 10 8 30" /><path d="M4 20 L8 31 L19 27" /></svg>
+        psst… click me
+      </p>
     </div>
   </div>
 
-  <div class="hero-content">
-    <p class="hero-greeting font-mono">Hello, I'm</p>
-    <h1>Dileep Gagan <span class="gradient-text">Rajanna</span></h1>
-    <div class="hero-role">
-      <span class="role-prefix font-mono">&gt;&nbsp;</span>
-      <span [appTypewriter]="typewriterStrings" class="role-text font-mono"></span>
+  <div class="marquee" aria-label="Technologies I work with">
+    <div class="marquee-track">
+      @for (round of [0, 1]; track round) {
+        <ul class="marquee-list" [attr.aria-hidden]="round === 1 ? 'true' : null">
+          @for (t of techs; track t.name) {
+            <li><i [class]="t.icon" aria-hidden="true"></i> {{ t.name }}</li>
+          }
+        </ul>
+      }
     </div>
-    <p class="hero-tagline">Microsoft Certified Cloud Solution Architect with 13+ years of experience building enterprise solutions, AI agents, and intelligent automation across Azure, AWS & GCP.</p>
-    <div class="hero-cta">
-      <a href="#overview" class="btn-gradient" (click)="scrollToOverview($event)">
-        Explore My Work
-        <i class="fa-solid fa-arrow-down"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="scroll-indicator" aria-hidden="true">
-    <div class="scroll-line"></div>
   </div>
 </section>

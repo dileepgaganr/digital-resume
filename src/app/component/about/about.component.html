@@ -1,66 +1,71 @@
-<section id="section-profile" class="section-light section-padding" aria-labelledby="about-heading">
+<section id="section-profile" class="section section-alt" aria-labelledby="about-heading">
   <div class="container">
-    <div class="section-header" appScrollAnimate="fadeInUp">
-      <h2 id="about-heading">About <span class="gradient-text">Me</span></h2>
-    </div>
-
     <div class="about-grid">
-      <div class="about-photo" appScrollAnimate="fadeInLeft">
-        <div class="photo-frame">
-          <img src="assets/images/Profile.jpg" alt="Dileep Gagan Rajanna - Azure Solutions Architect" loading="lazy">
-        </div>
+      <div class="about-photo" appScrollAnimate="scaleIn">
+        <button
+          type="button"
+          class="polaroid"
+          [class.is-flipped]="flipped"
+          (click)="flipped = !flipped"
+          [attr.aria-pressed]="flipped"
+          aria-label="Flip photo card to see what I do off the clock">
+          <span class="polaroid-inner">
+            <span class="polaroid-face polaroid-front">
+              <span class="tape" aria-hidden="true"></span>
+              <img src="assets/images/Profile.jpg" alt="Photo of Dileep Gagan Rajanna" width="360" height="360" loading="lazy" decoding="async">
+              <span class="polaroid-caption hand">that’s me (the real one)</span>
+            </span>
+            <span class="polaroid-face polaroid-back">
+              <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i>
+              <strong>Off the clock</strong>
+              <span>Solo treks across the Himalayas, the Alps and the American Southwest — camera in hand. Also: bobber motorcycles.</span>
+            </span>
+          </span>
+        </button>
+        <p class="note flip-hint" aria-hidden="true">tap to flip ↺</p>
       </div>
 
       <div class="about-content" appScrollAnimate="fadeInRight">
-        <h3 class="about-name">Dileep Gagan Rajanna</h3>
-        <p class="about-role font-mono">Azure Solutions Architect &middot; Full-Stack Engineer &middot; AI Agent Builder</p>
-
-        <p class="about-bio">
-          I architect and ship enterprise-grade software — from cloud-native microservices on Azure, AWS, and GCP to intelligent AI agents that automate real business workflows. With 13+ years across IoT, Retail, Banking & Finance, Insurance, and Travel, I've led teams through ground-up product builds, large-scale cloud migrations, and production systems serving millions.
+        <span class="kicker k-pink"><i class="fa-solid fa-user" aria-hidden="true"></i> About me</span>
+        <h2 id="about-heading">Architect brain, <span class="hl">builder hands</span>.</h2>
+        <p>
+          I architect and ship enterprise-grade software — from cloud-native microservices on Azure, AWS and GCP to intelligent
+          AI agents that automate real business workflows. I’ve led teams through ground-up product builds, large-scale cloud
+          migrations and production systems serving millions.
         </p>
-
-        <p class="about-bio">
-          Currently deep in the AI agent space — building LLM-powered autonomous agents, multi-agent orchestration pipelines, and tool-augmented workflows using OpenAI, Azure AI, LangChain, and custom frameworks. I believe the next wave of enterprise software is agentic, and I'm building it.
+        <p>
+          Right now I’m deep in the agent space: LLM-powered autonomous agents, multi-agent orchestration and tool-augmented
+          workflows. I believe the next wave of enterprise software is <strong>agentic</strong> — and I’m building it.
         </p>
-
-        <p class="about-bio">
-          When I'm not shipping code, I'm chasing mountains — solo expeditions across the Himalayas, the Alps, and the American Southwest, camera in hand.
+        <p class="about-edu">
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          B.E., Sri Siddhartha Institute of Technology · 2008–2012 · GPA 8.42
         </p>
-
-        <div class="about-education">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <div>
-            <strong>Sri Siddhartha Institute of Technology</strong>
-            <span>2008 - 2012 &middot; GPA: 8.42</span>
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- Stats -->
-    <div class="stats-row" appScrollAnimate="fadeInUp" [animateDelay]="200">
-      @for (stat of stats; track stat) {
-        <div class="stat-item">
-          <span class="stat-value gradient-text">{{ stat.value }}</span>
-          <span class="stat-label">{{ stat.label }}</span>
-        </div>
+    <ul class="stats" aria-label="At a glance">
+      @for (s of stats; track s.label; let i = $index) {
+        <li class="card stat" [style.--tilt]="(i % 2 ? 1.5 : -1.5) + 'deg'" appScrollAnimate="fadeInUp" [animateDelay]="i * 80">
+          <span class="stat-value" [style.background]="s.color">{{ s.value }}</span>
+          <span class="stat-label">{{ s.label }}</span>
+        </li>
       }
-    </div>
+    </ul>
 
-    <!-- Certifications -->
-    <div class="certs-section" appScrollAnimate="fadeInUp" [animateDelay]="300">
-      <h3 class="certs-title">Certifications</h3>
-      <div class="certs-grid">
-        @for (cert of certifications; track cert; let i = $index) {
-          <div class="cert-card">
-            <i [class]="cert.icon" class="cert-icon"></i>
-            <div class="cert-info">
-              <strong>{{ cert.name }}</strong>
-              <span>{{ cert.detail }}</span>
-            </div>
-          </div>
+    <div class="certs" appScrollAnimate="fadeInUp">
+      <h3 class="certs-title"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications</h3>
+      <ul class="certs-grid">
+        @for (c of certifications; track c.name) {
+          <li class="cert">
+            <span class="cert-icon" aria-hidden="true"><i [class]="c.icon"></i></span>
+            <span class="cert-text">
+              <strong>{{ c.name }}</strong>
+              <span>{{ c.detail }}</span>
+            </span>
+          </li>
         }
-      </div>
+      </ul>
     </div>
   </div>
 </section>

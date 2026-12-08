@@ -1,23 +1,49 @@
-<section id="section-overview" class="section-dark section-padding" aria-labelledby="overview-heading">
+<section id="section-overview" class="section" aria-labelledby="overview-heading">
   <div class="container">
-    <div class="section-header" appScrollAnimate="fadeInUp">
-      <h2 id="overview-heading">What I <span class="gradient-text">Do</span></h2>
-      <p>Delivering end-to-end technology solutions across the full stack and cloud infrastructure</p>
+    <div class="section-head" appScrollAnimate="fadeInUp">
+      <span class="kicker k-lilac"><i class="fa-solid fa-bolt" aria-hidden="true"></i> What I do</span>
+      <h2 id="overview-heading">I build the <span class="hl">boring-reliable</span> stuff and the <span class="squiggle">shiny AI</span> stuff.</h2>
+      <p>Architecture, hands-on code and team leadership — from whiteboard to production.</p>
     </div>
 
-    <div class="services-grid">
-      @for (service of services; track service; let i = $index) {
-        <div
-          class="service-card glassmorphism"
-          appScrollAnimate="fadeInUp"
-          [animateDelay]="i * 150">
-          <div class="service-icon">
-            <i [class]="service.icon"></i>
+    <div class="bento">
+      @for (s of services; track s.title; let i = $index) {
+        <article
+          class="card lift bento-card"
+          [class.wide]="s.size === 'wide'"
+          [class.tall]="s.size === 'tall'"
+          appScrollAnimate="scaleIn"
+          [animateDelay]="i * 90">
+          <div class="bento-icon" [style.background]="s.color" aria-hidden="true">
+            <i [class]="s.icon"></i>
           </div>
-          <h3>{{ service.title }}</h3>
-          <p>{{ service.description }}</p>
-        </div>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.description }}</p>
+          <ul class="bento-tags" aria-label="Technologies">
+            @for (t of s.tags; track t) {
+              <li class="chip">{{ t }}</li>
+            }
+          </ul>
+          @if (s.size === 'tall') {
+            <div class="cloud-trio" aria-hidden="true">
+              <span style="background: var(--sky)"><i class="fa-brands fa-microsoft"></i></span>
+              <span style="background: var(--sun)"><i class="fa-brands fa-aws"></i></span>
+              <span style="background: var(--mint)"><i class="fa-brands fa-google"></i></span>
+            </div>
+          }
+          @if (s.size === 'wide') {
+            <span class="note bento-note" aria-hidden="true">← my favourite right now</span>
+          }
+        </article>
       }
+      <article class="bento-card bento-cta" appScrollAnimate="scaleIn" [animateDelay]="560">
+        <span class="note">your hard problem here?</span>
+        <p>Migrations, platforms, agents that actually ship — I like the gnarly ones.</p>
+        <button type="button" class="btn btn-pop btn-sm" (click)="ui.scrollTo('contact')">
+          Pitch it to me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </article>
     </div>
+
   </div>
 </section>

@@ -1,33 +1,46 @@
-<app-home id="home"></app-home>
+<div class="scroll-progress" [style.transform]="'scaleX(' + progress + ')'" aria-hidden="true"></div>
 
-<header class="nav-wrapper" [class.scrolled]="isScrolled" role="banner">
-  <nav class="nav-inner" aria-label="Main navigation">
-    <a class="nav-brand" href="#home" (click)="scrollTo($event, 'home')">
-      &lt;<span>DGR</span> /&gt;
+<header class="nav-wrapper" [class.scrolled]="isScrolled">
+  <nav class="nav-inner container" aria-label="Main">
+    <a class="nav-brand" href="#home" (click)="go($event, 'home')" aria-label="Dileep Gagan Rajanna — back to top">
+      <span class="brand-mark" aria-hidden="true">DG</span>
+      <span class="brand-text">dileep<span class="brand-dot">.</span>dev</span>
     </a>
 
-    <button class="nav-toggle" [class.open]="isMenuOpen" (click)="toggleMenu()" aria-label="Toggle navigation" [attr.aria-expanded]="isMenuOpen">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <div class="nav-links" [class.open]="isMenuOpen" id="nav-links">
+      @for (l of navLinks; track l.id) {
+        <a [href]="'#' + l.id" (click)="go($event, l.id)" [class.active]="activeSection === l.id"
+          [attr.aria-current]="activeSection === l.id ? 'true' : null">{{ l.label }}</a>
+      }
+    </div>
 
-    <div class="nav-links" [class.open]="isMenuOpen">
-      <a href="#home" (click)="scrollTo($event, 'home')" [class.active]="activeSection === 'home'">Home</a>
-      <a href="#overview" (click)="scrollTo($event, 'overview')" [class.active]="activeSection === 'overview'">Services</a>
-      <a href="#about" (click)="scrollTo($event, 'about')" [class.active]="activeSection === 'about'">About</a>
-      <a href="#skills" (click)="scrollTo($event, 'skills')" [class.active]="activeSection === 'skills'">Skills</a>
-      <a href="#resume" (click)="scrollTo($event, 'resume')" [class.active]="activeSection === 'resume'">Resume</a>
-      <a href="#contact" (click)="scrollTo($event, 'contact')" [class.active]="activeSection === 'contact'">Contact</a>
+    <div class="nav-actions">
+      <button type="button" class="cmdk-btn" (click)="ui.openPalette()" aria-label="Open command menu (Ctrl or Command + K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <kbd>{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
+      </button>
+      <button type="button" class="icon-btn theme-btn" (click)="ui.toggleTheme()"
+        [attr.aria-label]="(ui.theme$ | async) === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+        <i [class]="(ui.theme$ | async) === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'" aria-hidden="true"></i>
+      </button>
+      <a href="#contact" class="btn btn-primary btn-sm hire-btn" (click)="go($event, 'contact')">Hire me</a>
+      <button type="button" class="icon-btn nav-toggle" (click)="toggleMenu()" aria-controls="nav-links"
+        [attr.aria-expanded]="isMenuOpen" [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'">
+        <i [class]="isMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" aria-hidden="true"></i>
+      </button>
     </div>
   </nav>
 </header>
 
-<app-overview id="overview"></app-overview>
-<app-about id="about"></app-about>
-<app-skills id="skills"></app-skills>
-<app-resume id="resume"></app-resume>
-<app-contact id="contact"></app-contact>
+<main id="main" tabindex="-1">
+  <app-home id="home"></app-home>
+  <app-overview id="overview"></app-overview>
+  <app-projects id="projects"></app-projects>
+  <app-resume id="resume"></app-resume>
+  <app-skills id="skills"></app-skills>
+  <app-about id="about"></app-about>
+  <app-contact id="contact"></app-contact>
+</main>
 
 <!-- Biker easter egg — cartoon Dileep on bobber -->
 @if (walkerVisible) {
@@ -36,7 +49,7 @@
     [style.left.px]="walkerX"
     [class.biker-flipped]="walkerFlipped"
     (click)="onWalkerClick()"
-    title="Vroom!">
+    title="Vroom!" aria-hidden="true">
     <!-- Exhaust smoke (always while cruising) -->
     @if (!walkerRunning) {
       <div class="exhaust-smoke">
@@ -58,128 +71,126 @@
         <div class="speed-line sl-3"></div>
       </div>
     }
-    <svg class="biker-svg" viewBox="0 0 100 70" width="90" height="63">
-      <defs>
-        <radialGradient id="tankShine" cx="35%" cy="30%">
-          <stop offset="0%" stop-color="#fff"/>
-          <stop offset="100%" stop-color="transparent"/>
-        </radialGradient>
-      </defs>
-      <!-- Dual exhaust pipes (Harley style) -->
-      <path d="M40 48 L24 52 Q14 55 6 60" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M40 46 L26 48 Q16 50 8 56" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"/>
-      <ellipse cx="5" cy="61" rx="2" ry="1.5" fill="#bbb"/>
-      <ellipse cx="7" cy="57" rx="2" ry="1.5" fill="#bbb"/>
+    <svg class="biker-svg" viewBox="0 -16 160 116" width="140" height="102">
+      <!-- Ground shadow -->
+      <ellipse cx="80" cy="96" rx="68" ry="3.5" fill="#15131c" opacity="0.18" />
+
+      <!-- Exhaust pipes -->
+      <path d="M88 64 C86 78 70 85 40 87 L8 85" fill="none" stroke="#15131c" stroke-width="6" stroke-linecap="round" />
+      <path d="M88 64 C86 78 70 85 40 87 L8 85" fill="none" stroke="#cfd4db" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M72 64 C70 75 58 81 36 82 L10 80" fill="none" stroke="#15131c" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M72 64 C70 75 58 81 36 82 L10 80" fill="none" stroke="#b9bfc8" stroke-width="3" stroke-linecap="round" />
+
       <!-- Rear wheel -->
       <g class="wheel wheel-rear">
-        <circle cx="18" cy="55" r="12" fill="#111"/>
-        <circle cx="18" cy="55" r="12" fill="none" stroke="#333" stroke-width="4.5"/>
-        <circle cx="18" cy="55" r="7" fill="none" stroke="#444" stroke-width="0.8"/>
-        <circle cx="18" cy="55" r="2" fill="#666"/>
-        <line x1="18" y1="44" x2="18" y2="66" stroke="#555" stroke-width="0.5"/>
-        <line x1="7" y1="55" x2="29" y2="55" stroke="#555" stroke-width="0.5"/>
-        <line x1="11" y1="48" x2="25" y2="62" stroke="#555" stroke-width="0.4"/>
-        <line x1="25" y1="48" x2="11" y2="62" stroke="#555" stroke-width="0.4"/>
+        <circle cx="34" cy="74" r="20" fill="#1d1b22" stroke="#15131c" stroke-width="2" />
+        <circle cx="34" cy="74" r="12.5" fill="none" stroke="#b9bfc8" stroke-width="2.5" />
+        <path d="M22 74 H46 M34 62 V86 M25.5 65.5 L42.5 82.5 M42.5 65.5 L25.5 82.5" stroke="#9aa0a8" stroke-width="1" />
+        <circle cx="34" cy="74" r="3.5" fill="#e8ebef" stroke="#15131c" stroke-width="1" />
       </g>
       <!-- Front wheel -->
       <g class="wheel wheel-front">
-        <circle cx="78" cy="55" r="11" fill="#111"/>
-        <circle cx="78" cy="55" r="11" fill="none" stroke="#333" stroke-width="4"/>
-        <circle cx="78" cy="55" r="6.5" fill="none" stroke="#444" stroke-width="0.8"/>
-        <circle cx="78" cy="55" r="2" fill="#666"/>
-        <line x1="78" y1="45" x2="78" y2="65" stroke="#555" stroke-width="0.5"/>
-        <line x1="68" y1="55" x2="88" y2="55" stroke="#555" stroke-width="0.5"/>
-        <line x1="72" y1="49" x2="84" y2="61" stroke="#555" stroke-width="0.4"/>
-        <line x1="84" y1="49" x2="72" y2="61" stroke="#555" stroke-width="0.4"/>
+        <circle cx="128" cy="75" r="19" fill="#1d1b22" stroke="#15131c" stroke-width="2" />
+        <circle cx="128" cy="75" r="12" fill="none" stroke="#b9bfc8" stroke-width="2.5" />
+        <path d="M116 75 H140 M128 63 V87 M119.5 66.5 L136.5 83.5 M136.5 66.5 L119.5 83.5" stroke="#9aa0a8" stroke-width="1" />
+        <circle cx="128" cy="75" r="3.5" fill="#e8ebef" stroke="#15131c" stroke-width="1" />
       </g>
+
+      <!-- Chopped rear fender + tail light -->
+      <path d="M13 67 C17 52 34 47 51 54" fill="none" stroke="#15131c" stroke-width="7.5" stroke-linecap="round" />
+      <path d="M13 67 C17 52 34 47 51 54" fill="none" stroke="#e5482b" stroke-width="4.5" stroke-linecap="round" />
+      <rect x="9" y="64" width="5" height="4" rx="1" fill="#ff2d2d" stroke="#15131c" stroke-width="1" />
+
       <!-- Frame -->
-      <path d="M18 55 L26 40 L42 34 L58 30 L70 34 L78 46"
-        fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round"/>
-      <line x1="18" y1="55" x2="34" y2="34" stroke="#1a1a1a" stroke-width="2"/>
-      <!-- Fuel tank (on top, above engine) -->
-      <ellipse cx="56" cy="25" rx="8" ry="4" fill="#c0392b"/>
-      <ellipse cx="56" cy="25" rx="8" ry="4" fill="url(#tankShine)" opacity="0.2"/>
-      <path d="M49 25 Q56 22 63 25" fill="none" stroke="#e74c3c" stroke-width="0.8"/>
-      <!-- BIG V-twin engine (below tank, forward) -->
-      <rect x="44" y="42" width="22" height="10" rx="2" fill="#333"/>
-      <path d="M46 42 L48 34 L53 34 L55 42" fill="#444" stroke="#555" stroke-width="0.5"/>
-      <path d="M55 42 L57 34 L62 34 L64 42" fill="#3a3a3a" stroke="#555" stroke-width="0.5"/>
-      <line x1="47" y1="40" x2="54" y2="40" stroke="#666" stroke-width="0.6"/>
-      <line x1="47.5" y1="38" x2="53.5" y2="38" stroke="#666" stroke-width="0.6"/>
-      <line x1="48" y1="36" x2="53" y2="36" stroke="#666" stroke-width="0.6"/>
-      <line x1="56" y1="40" x2="63" y2="40" stroke="#666" stroke-width="0.6"/>
-      <line x1="56.5" y1="38" x2="62.5" y2="38" stroke="#666" stroke-width="0.6"/>
-      <line x1="57" y1="36" x2="62" y2="36" stroke="#666" stroke-width="0.6"/>
-      <circle cx="55" cy="44" r="3.5" fill="#2a2a2a" stroke="#444" stroke-width="0.6"/>
-      <circle cx="55" cy="44" r="1.5" fill="#555"/>
-      <ellipse cx="54" cy="51" rx="6" ry="2" fill="#2a2a2a"/>
-      <!-- Solo seat -->
-      <path d="M42 32 Q46 28 54 29 L53 32 Q47 30 43 34Z" fill="#2c1a0e"/>
-      <!-- Front fork -->
-      <line x1="70" y1="32" x2="78" y2="46" stroke="#888" stroke-width="2.5"/>
-      <line x1="72" y1="32" x2="80" y2="46" stroke="#777" stroke-width="1.5"/>
-      <rect x="68" y="30" width="5" height="3" rx="1" fill="#555"/>
-      <!-- Handlebars -->
-      <path d="M68 32 L65 24 L64 21" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
-      <path d="M73 32 L76 25 L77 22" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
-      <rect x="61" y="19" width="4" height="3" rx="1" fill="#222"/>
-      <rect x="75" y="20" width="4" height="3" rx="1" fill="#222"/>
-      <!-- Headlight (on fork) -->
-      <circle cx="80" cy="38" r="3.5" fill="#222" stroke="#444" stroke-width="0.6"/>
-      <circle cx="80" cy="38" r="2.2" fill="#ffd700" opacity="0.8"/>
-      <!-- Rear fender + tail light -->
-      <path d="M5 50 Q12 44 24 47" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="4" cy="49" r="1.5" fill="#ff2222"/>
-      <!-- Forward controls (foot peg) -->
-      <rect x="52" y="51" width="5" height="1.2" rx="0.5" fill="#555"/>
-      <!-- === RIDER — RELAXED, LEANING BACK === -->
-      <!-- Far leg (extended forward to pegs) -->
-      <path d="M48 34 L52 42 L54 50 L53 53" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M50 51 L56 51 L57 55 L49 55Z" fill="#1a1a1a"/>
-      <!-- Near leg -->
-      <path d="M44 34 L48 42 L50 50 L50 53" fill="none" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M47 51 L53 51 L54 55 L46 55Z" fill="#1a1a1a"/>
-      <line x1="48" y1="53" x2="53" y2="53" stroke="#333" stroke-width="0.3"/>
-      <!-- Torso — upright / slightly leaning BACK -->
-      <path d="M48 34 L46 20 L42 14 L36 17 L38 28 L44 34Z" fill="#3d3d3d"/>
-      <path d="M40 17 L42 20 L44 17" fill="#4a4a4a" stroke="#555" stroke-width="0.4"/>
-      <!-- Arms reaching far FORWARD to handlebars -->
-      <path d="M44 18 L56 19 L66 20 L76 21" fill="none" stroke="#3d3d3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="76" cy="21" r="1.4" fill="#c68642"/>
-      <path d="M42 19 L54 20 L63 22" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="63" cy="22" r="1.2" fill="#c68642"/>
-      <!-- Head — above shoulders, facing RIGHT -->
-      <ellipse cx="42" cy="8" rx="5.5" ry="5.5" fill="#c68642"/>
-      <!-- Nose pointing RIGHT -->
-      <path d="M47 8 L48.5 9 L47 10" fill="#b5733a"/>
-      <!-- Hair -->
-    <path d="M36.5 6 Q37 3 39 2 Q41 1 43 1 Q45 1 46.5 2.5 Q47.5 4 47 6
-             L46.5 4 Q45.5 2.5 43 2.2 Q40 2.5 37.5 4.5Z" fill="#1c1c1c"/>
-      <rect x="36.5" y="3.5" width="1.2" height="2.5" rx="0.4" fill="#2a2a2a"/>
-      <rect x="46" y="3.5" width="1.2" height="2.5" rx="0.4" fill="#2a2a2a"/>
-      <!-- Sunglasses -->
-      <rect x="37" y="5.5" width="4.5" height="2.8" rx="0.8" fill="#111" stroke="#444" stroke-width="0.3"/>
-      <rect x="42.5" y="5.5" width="4.5" height="2.8" rx="0.8" fill="#111" stroke="#444" stroke-width="0.3"/>
-      <line x1="41.5" y1="6.7" x2="42.5" y2="6.7" stroke="#444" stroke-width="0.4"/>
-      <!-- Beard -->
-      <path d="M39 11 Q41 13.5 42.5 14 Q44 13.5 46 11 Q44.5 13 42.5 13.5 Q40.5 13 39 11Z" fill="#2c2c2c"/>
+      <path d="M34 74 L58 47 L104 37 M34 74 L66 76 L98 72 L106 39" fill="none" stroke="#15131c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+
+      <!-- V-twin engine -->
+      <ellipse cx="80" cy="69" rx="15" ry="8" fill="#3a3a44" stroke="#15131c" stroke-width="2" />
+      <path d="M79 64 L68 45 L60 49 L72 67 Z" fill="#8c929b" stroke="#15131c" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M81 64 L91 45 L99 49 L88 67 Z" fill="#a3a9b2" stroke="#15131c" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M64 52 L71 49 M66 56 L73 53 M68 60 L75 57 M88 49 L95 52 M86 53 L93 56 M84 57 L91 60" stroke="#5d636c" stroke-width="1.2" />
+      <circle cx="77" cy="70" r="4" fill="#dfe3e8" stroke="#15131c" stroke-width="1.5" />
+
+      <!-- Tank -->
+      <path d="M70 42 C72 32 92 29 106 35 C108 42 102 48 90 49 C80 49 70 48 70 42 Z" fill="#e5482b" stroke="#15131c" stroke-width="2" />
+      <path d="M76 37 C84 33 94 33 101 35" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+      <circle cx="94" cy="42" r="2.4" fill="#ffd23f" stroke="#15131c" stroke-width="1" />
+
+      <!-- Sprung solo seat -->
+      <path d="M57 50 l2 4 l2 -4 l2 4 l2 -4" fill="none" stroke="#b9bfc8" stroke-width="1.4" />
+      <path d="M49 46 C53 40 68 40 72 44 L70 49 L51 50 Z" fill="#6b3f22" stroke="#15131c" stroke-width="2" stroke-linejoin="round" />
+
+      <!-- Fork, headlight, bars -->
+      <path d="M106 36 L128 75" stroke="#15131c" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M106 36 L128 75" stroke="#cfd4db" stroke-width="3" stroke-linecap="round" />
+      <circle cx="115" cy="41" r="5.5" fill="#dfe3e8" stroke="#15131c" stroke-width="2" />
+      <circle cx="117" cy="41" r="3" fill="#ffd23f" />
+      <path d="M105 36 L101 21 L94 19" fill="none" stroke="#15131c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- ===== Rider ===== -->
+      <!-- Leg to forward controls -->
+      <path d="M60 45 L88 53 L98 68" fill="none" stroke="#15131c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M60 45 L88 53 L98 68" fill="none" stroke="#2b2d33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M91 65 C95 63 102 64 105 67 L105 72 L91 72 Z" fill="#111" stroke="#15131c" stroke-width="1.5" stroke-linejoin="round" />
+
+      <!-- Olive overshirt torso -->
+      <path d="M52 47 C49 34 54 19 64 15 C72 13 79 17 79 25 C77 34 73 42 71 49 Z" fill="#5d6b45" stroke="#15131c" stroke-width="2" stroke-linejoin="round" />
+      <path d="M57 30 L70 28" stroke="#15131c" stroke-width="1.2" opacity="0.45" />
+      <!-- Arm to the bars -->
+      <path d="M70 22 C78 25 86 23 94 19" fill="none" stroke="#15131c" stroke-width="7.5" stroke-linecap="round" />
+      <path d="M70 22 C78 25 86 23 94 19" fill="none" stroke="#5d6b45" stroke-width="5" stroke-linecap="round" />
+      <path d="M86 21.5 L87.5 25" stroke="#4c5838" stroke-width="2" stroke-linecap="round" />
+      <circle cx="95" cy="19" r="3.2" fill="#1d1b22" stroke="#15131c" stroke-width="1" />
+      <!-- Collar -->
+      <path d="M62 15 C66 11 73 11 77 15 L75 19 C71 16.5 66 16.5 63 19 Z" fill="#4c5838" stroke="#15131c" stroke-width="1.5" stroke-linejoin="round" />
+
+      <!-- Head (scaled up a touch for readability) -->
+      <g transform="translate(70 8) scale(1.18) translate(-70 -8)">
+      <path d="M66 10 L66 15 L73 15 L73 10 Z" fill="#ad6a3c" />
+      <ellipse cx="70" cy="2" rx="7.5" ry="8.5" fill="#c98552" stroke="#15131c" stroke-width="2" />
+      <path d="M77 -0.5 L80 3 L77.5 4.5" fill="#c98552" stroke="#15131c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M62.8 2 C63 9 66 12.5 71 12.5 C75.5 12.5 78 8.5 78 4.5 C75.5 7 72.5 7.2 70.5 6 C68 7 65 6 62.8 2 Z" fill="#231b18" stroke="#15131c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M72 6.2 C74 5.6 76 5.8 77.5 6.6" stroke="#231b18" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="74.5" cy="-0.5" r="1.1" fill="#15131c" />
+      <path d="M72.5 -3.5 L76.5 -3.2" stroke="#19130f" stroke-width="1.3" stroke-linecap="round" />
+      <ellipse cx="66" cy="2" rx="1.6" ry="2.4" fill="#ad6a3c" />
+      <!-- Wavy hair, swept back -->
+      <path d="M61.5 1 C59 -8 64 -13.5 71 -13 C76 -12.8 79.5 -9 78.5 -4 C76 -6.5 72 -7 68.5 -6 C65 -5 63 -2.5 61.5 1 Z"
+        fill="#1b1411" stroke="#15131c" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M64 -9 C67 -11.5 72 -11.8 75 -10" fill="none" stroke="#4a3d35" stroke-width="1.2" stroke-linecap="round" />
+      </g>
     </svg>
   </div>
 }
 
-<footer id="section-footer" role="contentinfo">
-  <div class="footer-inner">
-    <p class="footer-copy">&copy; {{ currentYear }} Dileep Gagan Rajanna. Built with Angular.</p>
-    <div class="social-links">
-      <a href="https://in.linkedin.com/in/dileepgaganr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <i class="fa-brands fa-linkedin-in"></i>
-      </a>
-      <a href="https://github.com/dileepgaganr" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <i class="fa-brands fa-github"></i>
-      </a>
-      <a href="https://medium.com/@dilip.gagan.r" target="_blank" rel="noopener noreferrer" aria-label="Medium">
-        <i class="fa-brands fa-medium"></i>
-      </a>
+<footer id="section-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <p class="footer-big">Let’s build something <span class="hl">people actually use</span>.</p>
+      <p class="footer-copy">&copy; {{ currentYear }} Dileep Gagan Rajanna.
+        <span class="footer-egg">Psst: try <kbd>{{ isMac ? '⌘' : 'Ctrl' }} K</kbd> or the Konami code.</span></p>
+    </div>
+    <div class="footer-social">
+      <a class="icon-btn" [href]="ui.links.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      <a class="icon-btn" [href]="ui.links.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+      <button type="button" class="icon-btn" (click)="ui.scrollTo('home')" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
     </div>
   </div>
+
+  <div class="container footer-stack">
+    <p class="footer-stack-title"><i class="fa-solid fa-code" aria-hidden="true"></i> How this site is built</p>
+    <p class="footer-stack-text">
+      A hand-coded Angular 21 app in TypeScript with plain CSS (no UI framework). The avatar is a hand-drawn SVG,
+      and the chatbot, ⌘K menu and confetti are all built from scratch with no extra libraries. The contact form saves to
+      Cloud Firestore. Every merge to GitHub builds and deploys to Firebase Hosting through GitHub Actions. Free tools only.
+    </p>
+    <ul class="footer-stack-chips" aria-label="Tech stack">
+      <li class="chip">Angular 21</li><li class="chip">TypeScript</li><li class="chip">CSS</li><li class="chip">SVG</li>
+      <li class="chip">Cloud Firestore</li><li class="chip">Firebase Hosting</li><li class="chip">GitHub Actions</li>
+    </ul>
+  </div>
 </footer>
+
+<app-chatbot class="no-print"></app-chatbot>
+<app-command-palette></app-command-palette>
+<app-toast></app-toast>

@@ -1,74 +1,103 @@
-<section id="section-contact" class="section-gradient section-padding" aria-labelledby="contact-heading">
+<section id="section-contact" class="section" aria-labelledby="contact-heading">
   <div class="container">
-    <div class="section-header" appScrollAnimate="fadeInUp">
-      <h2 id="contact-heading">Get In Touch</h2>
-      <p>Have a project in mind or want to discuss opportunities? Let's connect.</p>
-    </div>
+    <div class="contact-card card">
+      <div class="contact-left">
+        <span class="kicker k-pink"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contact</span>
+        <h2 id="contact-heading">Got a role, a project, or a <span class="squiggle">wild idea</span>?</h2>
+        <p class="contact-lede">I reply to every message. Recruiters and hiring managers — I’m happy to jump on a quick intro call.</p>
 
-    <div class="contact-grid">
-      <!-- Contact Info -->
-      <div class="contact-info" appScrollAnimate="fadeInLeft">
-        <h3>Contact Information</h3>
-        <div class="info-items">
-          @for (info of contactInfo; track info) {
-            <div class="info-item">
-              <div class="info-icon">
-                <i [class]="info.icon"></i>
-              </div>
-              <div class="info-content">
-                <span class="info-label">{{ info.label }}</span>
-                @if (info.link) {
-                  <a [href]="info.link" target="_blank" rel="noopener noreferrer" class="info-value">{{ info.value }}</a>
-                } @else {
-                  <span class="info-value">{{ info.value }}</span>
-                }
-              </div>
-            </div>
-          }
+        <div class="contact-avatar" aria-hidden="true">
+          <app-avatar [size]="120" bg="var(--mint)" [trackPointer]="true"></app-avatar>
+          <span class="note">I don’t bite.<br>I do architect.</span>
         </div>
 
-        <div class="contact-social">
-          <a href="https://in.linkedin.com/in/dileepgaganr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://github.com/dileepgaganr" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://medium.com/@dilip.gagan.r" target="_blank" rel="noopener noreferrer" aria-label="Medium"><i class="fa-brands fa-medium"></i></a>
-        </div>
+        <ul class="contact-quick">
+          <li>
+            <a class="btn btn-sm" [href]="ui.links.linkedin" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Message on LinkedIn
+            </a>
+          </li>
+          <li>
+            <a class="btn btn-sm" [href]="ui.links.github" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            </a>
+          </li>
+        </ul>
+        <p class="contact-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Irving, Texas · open to remote &amp; hybrid</p>
       </div>
 
-      <!-- Contact Form -->
-      <div class="contact-form-wrapper" appScrollAnimate="fadeInRight">
+      <div class="contact-right">
         @if (!submitted) {
-          <form class="contact-form glassmorphism" [formGroup]="contactForm" (ngSubmit)="submitForm()">
-            <div class="form-group">
-              <input type="text" formControlName="name" placeholder=" " id="contactName" autocomplete="name">
-              <label for="contactName">Your Name</label>
-            </div>
-            <div class="form-group">
-              <input type="email" formControlName="contactEmail" placeholder=" " id="contactEmail" autocomplete="email">
-              <label for="contactEmail">Email Address</label>
-            </div>
-            <div class="form-group">
-              <textarea formControlName="contactMessage" placeholder=" " id="contactMessage" rows="4"></textarea>
-              <label for="contactMessage">Your Message</label>
-            </div>
-            <button type="submit" class="btn-submit" [disabled]="!contactForm.valid || loading">
-              @if (!loading) {
-                <span>Send Message <i class="fa-solid fa-paper-plane"></i></span>
+          <form [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate aria-describedby="form-help">
+            <fieldset class="intents">
+              <legend>What brings you here?</legend>
+              <div class="intent-row">
+                @for (it of intents; track it.id) {
+                  <button
+                    type="button"
+                    class="intent"
+                    [class.active]="selectedIntent === it.id"
+                    [attr.aria-pressed]="selectedIntent === it.id"
+                    (click)="pickIntent(it)">
+                    <i [class]="it.icon" aria-hidden="true"></i> {{ it.label }}
+                  </button>
+                }
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="contactName">Your name</label>
+              <input id="contactName" type="text" formControlName="name" autocomplete="name"
+                [attr.aria-invalid]="invalid('name')" aria-describedby="err-name">
+              @if (invalid('name')) {
+                <p class="field-error" id="err-name"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Please tell me your name.</p>
               }
-              @if (loading) {
-                <span>Sending... <i class="fa-solid fa-spinner fa-spin"></i></span>
+            </div>
+
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" type="email" formControlName="contactEmail" autocomplete="email" inputmode="email"
+                [attr.aria-invalid]="invalid('contactEmail')" aria-describedby="err-email">
+              @if (invalid('contactEmail')) {
+                <p class="field-error" id="err-email"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> I’ll need a valid email to reply.</p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" formControlName="contactMessage" rows="5"
+                [attr.aria-invalid]="invalid('contactMessage')" aria-describedby="err-msg"></textarea>
+              @if (invalid('contactMessage')) {
+                <p class="field-error" id="err-msg"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> A few more words, please (10+ characters).</p>
+              }
+            </div>
+
+            @if (error) {
+              <p class="form-error" role="alert">
+                Hmm, that didn’t send. Please try again — or message me on
+                <a [href]="ui.links.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+              </p>
+            }
+
+            <button type="submit" class="btn btn-primary btn-submit" [disabled]="loading">
+              @if (!loading) {
+                Send message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              } @else {
+                Sending… <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
               }
             </button>
+            <p class="form-help" id="form-help">Usually replies within a day or two.</p>
           </form>
         } @else {
-          <div class="success-message glassmorphism">
-            <div class="success-icon">
-              <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <h3>Thank You!</h3>
-            <p>Your message has been sent. I'll get back to you shortly.</p>
+          <div class="success" role="status">
+            <app-avatar [size]="140" bg="var(--sun)" [waving]="true" [talking]="true"></app-avatar>
+            <h3>Message received!</h3>
+            <p>Thanks for reaching out — I’ll get back to you soon. In the meantime, let’s connect on LinkedIn.</p>
+            <a class="btn btn-sm" [href]="ui.links.linkedin" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Connect
+            </a>
           </div>
         }
-
       </div>
     </div>
   </div>

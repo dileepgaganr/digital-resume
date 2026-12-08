@@ -1,42 +1,38 @@
-<section id="section-skill" class="section-dark section-padding" aria-labelledby="skills-heading" #skillsSection>
+<section id="section-skill" class="section" aria-labelledby="skills-heading">
   <div class="container">
-    <div class="section-header" appScrollAnimate="fadeInUp">
-      <h2 id="skills-heading">Technical <span class="gradient-text">Skills</span></h2>
-      <p>Core competencies honed across 13+ years of enterprise development</p>
+    <div class="section-head" appScrollAnimate="fadeInUp">
+      <span class="kicker k-sky"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> Toolbox</span>
+      <h2 id="skills-heading">The stack I reach for.</h2>
+      <p>No made-up percentage bars — just the tools I’ve used in production.</p>
     </div>
 
-    <div class="skills-grid">
-      <div class="skills-highlights" appScrollAnimate="fadeInLeft">
-        @for (highlight of highlights; track highlight; let i = $index) {
-          <div class="highlight-item" [style.transitionDelay]="(i * 100) + 'ms'">
-            <div class="highlight-icon">
-              <i [class]="highlight.icon"></i>
-            </div>
-            <div class="highlight-content">
-              <h3>{{ highlight.title }}</h3>
-              <p>{{ highlight.description }}</p>
-            </div>
-          </div>
-        }
-      </div>
-
-      <div class="skills-bars" appScrollAnimate="fadeInRight">
-        @for (skill of skills; track skill; let i = $index) {
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-name">
-                <i [class]="skill.icon" class="skill-icon"></i>
-                {{ skill.name }}
-              </span>
-              <span class="skill-percent">{{ skill.percentage }}%</span>
-            </div>
-            <div class="skill-bar-track" role="progressbar" [attr.aria-valuenow]="skill.percentage" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="skill.name + ' proficiency'">
-              <div class="skill-bar-fill" [style.width]="isVisible ? skill.percentage + '%' : '0%'" [style.transitionDelay]="(i * 120) + 'ms'">
-              </div>
-            </div>
-          </div>
-        }
-      </div>
+    <div class="skill-groups">
+      @for (g of groups; track g.title; let i = $index) {
+        <section class="card skill-card" appScrollAnimate="fadeInUp" [animateDelay]="i * 90" [attr.aria-labelledby]="'sg-' + i">
+          <header class="skill-head" [style.background]="g.color">
+            <i [class]="g.icon" aria-hidden="true"></i>
+            <h3 [id]="'sg-' + i">{{ g.title }}</h3>
+          </header>
+          <ul class="skill-chips">
+            @for (s of g.items; track s) {
+              <li class="chip skill-chip">{{ s }}</li>
+            }
+          </ul>
+        </section>
+      }
     </div>
+
+    <h3 class="how-title" appScrollAnimate="fadeInUp">How I work</h3>
+    <ol class="how-grid">
+      @for (h of highlights; track h.title; let i = $index) {
+        <li class="how-item" appScrollAnimate="fadeInUp" [animateDelay]="i * 80">
+          <span class="how-num font-mono" aria-hidden="true">0{{ i + 1 }}</span>
+          <div>
+            <h4><i [class]="h.icon" aria-hidden="true"></i> {{ h.title }}</h4>
+            <p>{{ h.description }}</p>
+          </div>
+        </li>
+      }
+    </ol>
   </div>
 </section>
