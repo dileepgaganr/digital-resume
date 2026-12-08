@@ -1,0 +1,66 @@
+@if (nudge && !open) {
+  <div class="nudge card" role="status">
+    Recruiter? Ask me anything.
+    <button type="button" class="nudge-x" (click)="nudge = false" aria-label="Dismiss">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+}
+
+<button
+  #fab
+  type="button"
+  class="chat-fab"
+  [class.is-open]="open"
+  (click)="toggle()"
+  [attr.aria-expanded]="open"
+  aria-controls="chat-panel"
+  [attr.aria-label]="open ? 'Close chat with Dileep’s avatar' : 'Ask my avatar'">
+  <span class="chat-fab-avatar"><app-avatar [size]="56" bg="var(--sun)"></app-avatar></span>
+  <span class="chat-fab-label">{{ open ? 'Close' : 'Ask my avatar' }}</span>
+</button>
+
+@if (open) {
+  <div #panel id="chat-panel" class="panel card" role="dialog" aria-label="Chat with Dileep’s avatar">
+    <header class="panel-head">
+      <span class="panel-avatar"><app-avatar [size]="44" bg="var(--mint)" [talking]="typing" [trackPointer]="false"></app-avatar></span>
+      <div class="panel-title">
+        <strong>Dileep (avatar edition)</strong>
+        <span><span class="status-dot" aria-hidden="true"></span> usually instant</span>
+      </div>
+      <button type="button" class="icon-btn panel-close" (click)="ui.closeChat()" aria-label="Close chat">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div #log class="log" aria-live="polite">
+      @for (m of messages; track $index) {
+        <div class="msg" [class.me]="m.from === 'me'">
+          <p>{{ m.text }}</p>
+          @if (m.actions?.length) {
+            <div class="msg-actions">
+              @for (a of m.actions; track a.label) {
+                <button type="button" class="btn btn-sm btn-sun" (click)="a.run()">{{ a.label }}</button>
+              }
+            </div>
+          }
+        </div>
+      }
+      @if (typing) {
+        <div class="msg typing" aria-label="Avatar is typing"><span></span><span></span><span></span></div>
+      }
+    </div>
+
+    <div class="questions">
+      @if (remaining.length) {
+        @for (t of remaining; track t.id) {
+          <button type="button" class="chip-q" (click)="ask(t)" [disabled]="typing">{{ t.q }}</button>
+        }
+      } @else {
+        <p class="all-done">That’s everything I know! The real Dileep knows more —
+          <button type="button" class="linkish" (click)="ui.closeChat(); ui.scrollTo('contact')">say hi</button>.
+        </p>
+      }
+    </div>
+  </div>
+}

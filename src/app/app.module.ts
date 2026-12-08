@@ -11,12 +11,17 @@ import { ResumeComponent } from './component/resume/resume.component';
 import { ContactComponent } from './component/contact/contact.component';
 import { OverviewComponent } from './component/overview/overview.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { IntersectionObserverDirective } from './directives/intersection-observer.directive';
 import { TypewriterDirective } from './directives/typewriter.directive';
+import { ProjectsComponent } from './component/projects/projects.component';
+import { AvatarComponent } from './component/avatar/avatar.component';
+import { ChatbotComponent } from './component/chatbot/chatbot.component';
+import { CommandPaletteComponent } from './component/command-palette/command-palette.component';
+import { ToastComponent } from './component/toast/toast.component';
 
 @NgModule({
   declarations: [
+    ProjectsComponent,
     AppComponent,
     HomeComponent,
     LayoutComponent,
@@ -27,12 +32,15 @@ import { TypewriterDirective } from './directives/typewriter.directive';
     OverviewComponent,
     IntersectionObserverDirective,
     TypewriterDirective,
+    AvatarComponent,
+    ChatbotComponent,
+    CommandPaletteComponent,
+    ToastComponent,
   ],
   imports: [
     BrowserModule,
     ReactiveFormsModule,
     AppRoutingModule,
-    BrowserAnimationsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

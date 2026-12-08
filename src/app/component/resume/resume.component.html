@@ -1,41 +1,67 @@
-<section id="section-resume" class="section-light section-padding" aria-labelledby="resume-heading">
-  <div class="container">
-    <div class="section-header" appScrollAnimate="fadeInUp">
-      <h2 id="resume-heading">Professional <span class="gradient-text">Experience</span></h2>
-      <p>13+ years building enterprise solutions across IoT, Retail, Banking, Insurance &amp; AI</p>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-track"></div>
-
-      @for (entry of timeline; track entry; let i = $index; let first = $first) {
-        <div
-          class="tl-row"
-          [class.tl-education]="entry.type === 'education'"
-          appScrollAnimate="fadeInUp"
-          [animateDelay]="i * 80">
-          <div class="tl-marker">
-            <div class="tl-dot" [class.tl-dot-current]="first" [class.tl-dot-edu]="entry.type === 'education'">
-              <i [class]="entry.type === 'education' ? 'fa-solid fa-graduation-cap' : 'fa-solid fa-briefcase'"></i>
-            </div>
-            @if (entry.period) {
-              <span class="tl-period">{{ entry.period }}</span>
-            }
-          </div>
-          <div class="tl-content">
-            <h3 class="tl-role">{{ entry.role }}</h3>
-            <span class="tl-company">
-              <i class="fa-solid fa-building"></i>
-              {{ entry.company }}
-            </span>
-            <div class="tl-badges">
-              @for (badge of entry.badges; track badge) {
-                <span class="tech-badge">{{ badge }}</span>
-              }
-            </div>
-          </div>
+<section id="section-resume" class="section section-alt" aria-labelledby="resume-heading">
+  <div class="container exp-grid">
+    <div class="exp-intro">
+      <div class="exp-sticky" appScrollAnimate="fadeInLeft">
+        <span class="kicker k-mint"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experience</span>
+        <h2 id="resume-heading">{{ yoe }} years, 8 teams, one habit: <span class="hl">shipping</span>.</h2>
+        <p class="exp-lede">
+          From TCS and Infosys to H&amp;M, SMBC and Epsilon — across IoT, retail, banking &amp; finance, insurance and travel.
+          I’ve led ground-up product builds, large cloud migrations and systems serving millions.
+        </p>
+        <div class="exp-actions tl-cta">
+          <button type="button" class="btn btn-primary" (click)="ui.printResume()">
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download résumé
+          </button>
+          <a class="btn" [href]="ui.links.linkedin" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Full history
+          </a>
         </div>
-      }
+        <p class="note exp-note" aria-hidden="true">hover a card ↓</p>
+      </div>
     </div>
+
+    <ol class="tl" aria-label="Work history, most recent first">
+      @for (e of timeline; track e.company; let i = $index; let first = $first) {
+        <li class="tl-item" appScrollAnimate="fadeInUp" [animateDelay]="i * 60">
+          <article class="card lift tl-card">
+            <div class="tl-logo" [class.sm]="initials(e.company).length > 2" [style.background]="color(i)" aria-hidden="true">{{ initials(e.company) }}</div>
+            <div class="tl-body">
+              <div class="tl-top">
+                <h3 class="tl-company">{{ e.company }}</h3>
+                @if (first) {
+                  <span class="tl-now"><span class="status-dot" aria-hidden="true"></span> Now</span>
+                } @else if (e.period) {
+                  <span class="tl-period font-mono">{{ e.period }}</span>
+                }
+              </div>
+              <p class="tl-role">{{ e.role }}</p>
+              <ul class="tl-tags" aria-label="Tech used">
+                @for (b of e.badges; track b) {
+                  <li class="chip">{{ b }}</li>
+                }
+              </ul>
+            </div>
+          </article>
+        </li>
+      }
+
+      <li class="tl-item" appScrollAnimate="fadeInUp">
+        <article class="card tl-card tl-edu">
+          <div class="tl-logo" style="background: var(--paper)" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="tl-body">
+            <div class="tl-top">
+              <h3 class="tl-company">{{ education.role }}</h3>
+              <span class="tl-period font-mono">{{ education.period }}</span>
+            </div>
+            <p class="tl-role">{{ education.company }}</p>
+            <ul class="tl-tags">
+              @for (b of education.badges; track b) {
+                <li class="chip">{{ b }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      </li>
+    </ol>
   </div>
 </section>

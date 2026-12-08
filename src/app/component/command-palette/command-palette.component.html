@@ -1,0 +1,51 @@
+@if (open) {
+  <div class="backdrop" (click)="ui.closePalette()" aria-hidden="true"></div>
+  <div class="palette card" role="dialog" aria-modal="true" aria-label="Command menu">
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input
+        #input
+        type="text"
+        [value]="query"
+        (input)="onQuery($any($event.target).value)"
+        placeholder="Type a command or search…"
+        aria-label="Search commands"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="cmd-list"
+        [attr.aria-activedescendant]="results[active] ? 'cmd-' + results[active].id : null"
+        autocomplete="off"
+        spellcheck="false">
+      <kbd>esc</kbd>
+    </div>
+
+    @let list = results;
+    <ul id="cmd-list" class="list" role="listbox" aria-label="Commands">
+      @for (c of list; track c.id; let i = $index) {
+        @if (isFirstOfGroup(list, i)) {
+          <li class="group" role="presentation">{{ c.group }}</li>
+        }
+        <li
+          [id]="'cmd-' + c.id"
+          class="item"
+          role="option"
+          [class.active]="i === active"
+          [attr.aria-selected]="i === active"
+          (mouseenter)="active = i"
+          (click)="exec(c)">
+          <span class="item-icon" aria-hidden="true"><i [class]="c.icon"></i></span>
+          <span class="item-label">{{ c.label }}</span>
+          <span class="item-hint">{{ c.hint }}</span>
+        </li>
+      } @empty {
+        <li class="empty" role="presentation">No matches. Try “résumé”, “contact” or “confetti”.</li>
+      }
+    </ul>
+
+    <footer class="foot">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
+      <span><kbd>↵</kbd> run</span>
+      <span class="foot-tip">Tip: press <kbd>/</kbd> anywhere</span>
+    </footer>
+  </div>
+}

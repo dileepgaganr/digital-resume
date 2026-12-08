@@ -1,0 +1,123 @@
+:host {
+  display: inline-block;
+  line-height: 0;
+  --lean: 0deg;
+  --shift-x: 0px;
+  --shift-y: 0px;
+  --px: 0px;
+  --py: 0px;
+  --fx: 0px;
+  --fy: 0px;
+}
+
+.avatar-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Lean toward the pointer, pivoting at the shoulders */
+.person {
+  transform-box: view-box;
+  transform-origin: 50% 100%;
+  transform: translate(var(--shift-x), var(--shift-y)) rotate(var(--lean));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Face turns a touch toward the pointer (parallax against the head) */
+.features {
+  transform: translate(var(--fx), var(--fy));
+  transition: transform 200ms ease-out;
+}
+
+/* Pupils watch the pointer */
+.pupil {
+  transform: translate(var(--px), var(--py));
+  transition: transform 120ms ease-out;
+}
+
+/* Occasional blink */
+.eye {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: blink 5.2s infinite;
+}
+.eye + .eye { animation-delay: 0.02s; }
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96.5% { transform: scaleY(0.08); }
+}
+
+/* Talking: the mouth opens and closes */
+.mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+.is-talking .mouth { animation: talk 0.22s ease-in-out infinite alternate; }
+
+@keyframes talk {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.45); }
+}
+
+.is-waving .head {
+  transform-box: view-box;
+  transform-origin: 50% 66%;
+  animation: hello 0.5s ease-in-out 4 alternate;
+}
+
+@keyframes hello {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person, .features, .pupil { transition: none; transform: none; }
+  .eye, .is-talking .mouth, .is-waving .head { animation: none; }
+}
+
+/* ---------- Moods: a different face for each kind of link ---------- */
+.cheeks { opacity: 0.5; transition: opacity 200ms ease; }
+.brow-l, .brow-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease-out;
+}
+.mouth > *, .wink-eye, .eye-r { transition: opacity 120ms ease; }
+.mouth > *, .wink-eye { opacity: 0; }
+
+:host([data-mood='idle']) .m-smile,
+:host([data-mood='curious']) .m-smile,
+:host([data-mood='happy']) .m-grin,
+:host([data-mood='wow']) .m-o,
+:host([data-mood='wink']) .m-smirk,
+:host([data-mood='think']) .m-flat { opacity: 1; }
+
+/* curious: any other link or button */
+:host([data-mood='curious']) .brow-l,
+:host([data-mood='curious']) .brow-r { transform: translateY(-1.5px); }
+
+/* happy: LinkedIn, contact, hire me */
+:host([data-mood='happy']) .brow-l,
+:host([data-mood='happy']) .brow-r { transform: translateY(-2.5px); }
+:host([data-mood='happy']) .cheeks { opacity: 0.9; }
+
+/* wow: Moonframe and the App Store */
+:host([data-mood='wow']) .brow-l,
+:host([data-mood='wow']) .brow-r { transform: translateY(-4.5px); }
+:host([data-mood='wow']) .eye { animation: none; transform: scale(1.14); }
+
+/* wink: GitHub */
+:host([data-mood='wink']) .eye-r { opacity: 0; }
+:host([data-mood='wink']) .wink-eye { opacity: 1; }
+:host([data-mood='wink']) .brow-l { transform: translateY(-2px); }
+:host([data-mood='wink']) .brow-r { transform: translateY(2px); }
+:host([data-mood='wink']) .cheeks { opacity: 0.8; }
+
+/* think: résumé */
+:host([data-mood='think']) .brow-l { transform: translateY(-3.5px) rotate(-8deg); }
+:host([data-mood='think']) .brow-r { transform: translateY(1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brow-l, .brow-r, .cheeks, .mouth > *, .wink-eye, .eye-r { transition: none; }
+}
